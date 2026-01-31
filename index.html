@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEKAWAN PITU</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <h1>PT SEKAWAN PITU</h1>
+    <p>Selamat Datang</p>
+    <!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistem Absensi</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 25px;
+            max-width: 500px;
+            margin: auto;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+        }
+        input, button {
+            width: 95%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+        button {
+            background: #2e86de;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1b4f72;
+        }
+        table {
+            width: 100%;
+            margin-top: 15px;
+            border-collapse: collapse;
+        }
+        table, th, td {
+            border: 2px solid #ddd;
+            text-align: center;
+        }
+        th, td {
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2> Absensi Piket </h2>
+
+    <input type="text" id="id" placeholder="Masukkan NIM" required>
+    <input type="text" id="nama" placeholder="Masukkan Nama" required>
+    <button onclick="absen()">Absen</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>NIM</th>
+                <th>Nama</th>
+                <th>Waktu Absensi</th>
+            </tr>
+        </thead>
+        <tbody id="dataAbsensi"></tbody>
+    </table>
+</div>
+
+<script>
+    // Menampilkan data yang tersimpan
+    window.onload = function() {
+        let data = JSON.parse(localStorage.getItem("absensi")) || [];
+        data.forEach(tampilData);
+    };
+
+    function absen() {
+        let id = document.getElementById("id").value;
+        let nama = document.getElementById("nama").value;
+
+        if (id === "" || nama === "") {
+            alert("ID dan Nama harus diisi!");
+            return;
+        }
+
+        let waktu = new Date().toLocaleString();
+
+        let dataAbsensi = {
+            id: id,
+            nama: nama,
+            waktu: waktu
+        };
+
+        // Simpan ke LocalStorage
+        let data = JSON.parse(localStorage.getItem("absensi")) || [];
+        data.push(dataAbsensi);
+        localStorage.setItem("absensi", JSON.stringify(data));
+
+        tampilData(dataAbsensi);
+
+        // Reset input
+        document.getElementById("id").value = "";
+        document.getElementById("nama").value = "";
+    }
+
+    function tampilData(data) {
+        let tabel = document.getElementById("dataAbsensi");
+        let row = tabel.insertRow();
+        row.insertCell(0).innerText = data.id;
+        row.insertCell(1).innerText = data.nama;
+        row.insertCell(2).innerText = data.waktu;
+    }
+</script>
+
+</body>
+</html>
+
+</body>
+</html>
